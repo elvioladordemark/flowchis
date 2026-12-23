@@ -4,7 +4,7 @@ declare(strict_types=1);
 const JSON_URL   = 'https://puntoplaytv.one/puntoplaytv/superadmin/paneltv/tv3.json';
 const AES_KEY    = 'e72of82ke0gu2o2k';
 const NPOINT_URL = 'https://api.npoint.io/e3487c9f19048fbf0b5c';
-const MAX_TOKENS = 100;
+const MAX_TOKENS = 30;   // ⬅️ antes 100
 
 set_time_limit(180);
 
@@ -329,7 +329,7 @@ function updateNpointBin(string $url, string $json): string
     return (string)$response;
 }
 
-function mergeTokensAtTop(array $existing, array $extracted, int $max = 100): array
+function mergeTokensAtTop(array $existing, array $extracted, int $max = 30): array   // ⬅️ antes 100
 {
     $uniqueExtracted = [];
     $seen = [];
